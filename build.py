@@ -20,7 +20,9 @@ for path in [api,llvm,tool("aapt2")]:
     if not path.exists(): sys.exit(f"Missing Android component at {path}. See README.md.")
 abis = {"arm64-v8a":"aarch64-linux-android","x86_64":"x86_64-linux-android"}
 for triple in abis.values():
-    env["CARGO_TARGET_"+triple.replace("-","_").upper()+"_LINKER"]=str(llvm/(triple+"30-clang"+(".cmd" if win else "")))
+    target="CARGO_TARGET_"+triple.replace("-","_").upper()
+    env[target+"_LINKER"]=str(llvm/(triple+"30-clang"+(".cmd" if win else "")))
+    env[target+"_RUSTFLAGS"]="-C link-arg=-Wl,-z,max-page-size=16384"
 run("cargo","build","--locked","--release",*[v for triple in abis.values() for v in ("--target",triple)])
 exe = out / ("bridge.exe" if win else "bridge")
 bridge = out/"MainActivity.class"
