@@ -169,7 +169,8 @@ impl Deck {
     pub fn load(&mut self, data: &str) {
         for line in data.lines() {
             if let Some((code, k)) = line.split_once(' ') {
-                if !k.starts_with("content://media/") || self.choices.contains_key(k) {
+                let supported = k.starts_with("content://media/") || k.starts_with("ph://");
+                if !supported || self.choices.contains_key(k) {
                     continue;
                 }
                 let c = match code {
@@ -345,5 +346,28 @@ mod tests {
         let old = d.planned();
         d.items[0].trash = true;
         assert!(!unchanged(&old, &d.items));
+    }
+    #[test]
+    fn ios_ph_uris_persist() {
+        let mut d = Deck::default();
+        let mut item = Item {
+            uri: "ph://AB12CD34-5678-90EF-1234-567890ABCDEF/L0/001".into(),
+            name: "IMG_1001.HEIC".into(),
+            size: 2_400_000,
+            ..Default::default()
+        };
+        item.identify();
+        d.items.push(item);
+        d.rebuild();
+        assert!(d.decide(Choice::Queue));
+        let saved = d.save();
+        let mut restored = Deck {
+            items: d.items.clone(),
+            ..Default::default()
+        };
+        restored.load(&saved);
+        restored.switch(Screen::Review);
+        assert_eq!(restored.pending.len(), 1);
+        assert_eq!(restored.planned()[0].uri, d.items[0].uri);
     }
 }

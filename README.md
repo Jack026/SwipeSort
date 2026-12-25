@@ -3,12 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jack026/SwipeSort/actions/workflows/ci.yml"><img src="https://github.com/Jack026/SwipeSort/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Jack026/SwipeSort/actions/workflows/ci.yml"><img src="https://github.com/Jack026/SwipeSort/actions/workflows/ci.yml/badge.svg" alt="Android CI" /></a>
+  <a href="https://github.com/Jack026/SwipeSort/actions/workflows/ios.yml"><img src="https://github.com/Jack026/SwipeSort/actions/workflows/ios.yml/badge.svg" alt="iOS CI" /></a>
   <a href="https://github.com/Jack026/SwipeSort/releases"><img src="https://img.shields.io/github/v/release/Jack026/SwipeSort?include_prereleases&amp;label=Release&amp;color=5544C5" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/Android-11%2B_(API_30%E2%80%9336)-3DDC84?logo=android&amp;logoColor=white" alt="Android 11+" />
+  <img src="https://img.shields.io/badge/iOS-16%2B_(SwiftUI_%2B_Rust)-000000?logo=apple&amp;logoColor=white" alt="iOS 16+" />
   <img src="https://img.shields.io/badge/Rust-1.88.0-DEA584?logo=rust&amp;logoColor=black" alt="Rust 1.88.0" />
-  <img src="https://img.shields.io/badge/Java_%2F_Kotlin-0_files-5544C5" alt="0 Java/Kotlin files" />
   <img src="https://img.shields.io/badge/Network-No_internet_permission-2E7D32" alt="No internet permission" />
 </p>
 
@@ -17,7 +18,8 @@
   <a href="#quick-start">Quick Start</a> ·
   <a href="#how-it-works">How It Works</a> ·
   <a href="#privacy--safety">Privacy &amp; Safety</a> ·
-  <a href="#build-from-source">Build</a> ·
+  <a href="#build-from-source">Android Build</a> ·
+  <a href="ios/README.md">iOS App</a> ·
   <a href="#roadmap">Roadmap</a>
 </p>
 
@@ -43,7 +45,7 @@ Cleaning up years of burst shots, screenshots, duplicates, and long videos shoul
 ## What Makes It Stand Out
 
 - **Effortless, powerful cleanup** — Filter by All, Photos, or Videos; preview clips right inside the card; undo any decision instantly; and pick up where you left off.
-- **Unusually clean Rust-on-Android engineering** — No Gradle, no AndroidX bloat, no WebView wrapper, and no hand-written Java/Kotlin. Just `rustc`, `aapt2`, `d8`, `zipalign`, and `apksigner` orchestrated by a 47-line Python script.
+- **Pure-Rust shared core across Android & iOS** — `src/model.rs` drives both the Android app (no Gradle, no Java/Kotlin) and the native iOS 16+ SwiftUI + PhotoKit app ([`ios/`](ios/README.md)) via a zero-dependency C-ABI static library (`ios/rust/`).
 - **Machine-verified safety boundary** — On every CI run, [`verify.py`](verify.py) inspects the compiled APK and native `.so` binaries to enforce exact manifest permissions, 16 KB ELF page alignment, exported JNI callbacks, presence of `createTrashRequest`, and **absence** of `createDeleteRequest`.
 - **Modern Android privacy** — Scoped `MediaStore` access (API 30–36) with full support for Android 14+ selected-media permissions (`READ_MEDIA_VISUAL_USER_SELECTED`).
 
@@ -199,8 +201,9 @@ python3 verify.py
 ## Roadmap
 
 - [x] Pure-Rust Android runtime with build-time generated `MainActivity.class`
-- [x] Automated CI, release workflow, and APK safety verification (`verify.py`)
-- [ ] Physical device verification matrix (Android 11–16)
+- [x] Native iOS 16+ SwiftUI + PhotoKit app sharing `src/model.rs` via C-ABI ([`ios/`](ios/README.md))
+- [x] Automated Android & iOS CI, release workflow, and APK safety verification (`verify.py`)
+- [ ] Physical device verification matrix (Android 11–16 & iOS 16+)
 - [ ] Optional date / size / folder sorting modes (100% offline)
 - [ ] Local session stats (items triaged & total space queued)
 - [ ] F-Droid / IzzyOnDroid reproducible build submission

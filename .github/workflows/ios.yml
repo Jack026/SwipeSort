@@ -1,0 +1,54 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/model.rs"
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/model.rs"
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-rust-and-build:
+    name: Build & verify iOS app (Simulator)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.88.0
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.88.0"
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ios/rust
+
+      - name: Test iOS Rust C-ABI bridge
+        run: |
+          cargo fmt --manifest-path ios/rust/Cargo.toml --check
+          cargo test --manifest-path ios/rust/Cargo.toml
+          cargo clippy --manifest-path ios/rust/Cargo.toml --all-targets -- -D warnings
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build XCFramework & Simulator app
+        run: |
+          chmod +x ios/build_ios.sh
+          ./ios/build_ios.sh simulator

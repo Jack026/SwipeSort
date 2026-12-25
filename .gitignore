@@ -1,5 +1,8 @@
 /build/
 /target/
+/ios/build/
+/ios/rust/target/
+/ios/SwipeSort.xcodeproj/
 *.jks
 *.keystore
 *.idsig
