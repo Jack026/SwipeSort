@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="SwipeSort GitHub Social Preview">
+  <defs>
+    <linearGradient id="spBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191727"/>
+      <stop offset="55%" stop-color="#29263F"/>
+      <stop offset="100%" stop-color="#3E3380"/>
+    </linearGradient>
+    <radialGradient id="spGlow" cx="80%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#7B6BFF" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#7B6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="spShadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#0B0A14" flood-opacity="0.50"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#spBg)"/>
+  <rect width="1280" height="640" fill="url(#spGlow)"/>
+
+  <!-- Left column -->
+  <g transform="translate(88, 128)">
+    <!-- Icon -->
+    <g transform="scale(1.35)" filter="url(#spShadow)">
+      <path fill="#5544C5" d="M18,0 H42 Q60,0 60,18 V42 Q60,60 42,60 H18 Q0,60 0,42 V18 Q0,0 18,0"/>
+      <path fill="#B6A9FF" d="M10,20 Q9,16 14,15 L30,11 Q34,10 35,14 L40,39 Q41,43 37,44 L21,48 Q17,49 16,45 Z"/>
+      <g transform="rotate(10 34 30)">
+        <path fill="#F9F7FF" d="M24,13 H44 Q48,13 48,17 V43 Q48,47 44,47 H24 Q20,47 20,43 V17 Q20,13 24,13"/>
+        <path stroke="#3D308F" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M27,30 L32,35 L41,25"/>
+      </g>
+    </g>
+
+    <text x="0" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="-3" fill="#FFFFFF">SwipeSort</text>
+    <text x="2" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#E5DEFA">Clean your Android gallery in minutes.</text>
+    <text x="2" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#B6A9FF">Swipe to triage. Review before anything moves.</text>
+
+    <!-- Stat strip -->
+    <g transform="translate(0, 306)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+      <rect x="0" y="0" width="150" height="72" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="22" y="34" font-size="26" font-weight="800" fill="#FFFFFF">1,718</text>
+      <text x="22" y="56" font-size="13" font-weight="500" fill="#B6A9FF">lines of Rust</text>
+
+      <rect x="166" y="0" width="150" height="72" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="188" y="34" font-size="26" font-weight="800" fill="#FFFFFF">0</text>
+      <text x="188" y="56" font-size="13" font-weight="500" fill="#B6A9FF">Java / Kotlin files</text>
+
+      <rect x="332" y="0" width="174" height="72" rx="14" fill="#CBF1DF" fill-opacity="0.16" stroke="#CBF1DF" stroke-opacity="0.45"/>
+      <text x="354" y="34" font-size="26" font-weight="800" fill="#CBF1DF">Offline</text>
+      <text x="354" y="56" font-size="13" font-weight="500" fill="#E6F9EF">No internet perm</text>
+    </g>
+  </g>
+
+  <!-- Right column: dramatic stacked cards -->
+  <g transform="translate(815, 118)" filter="url(#spShadow)">
+    <g transform="rotate(-12 120 190)">
+      <rect x="0" y="24" width="248" height="332" rx="28" fill="#FFE1DB"/>
+      <rect x="24" y="50" width="200" height="196" rx="18" fill="#F3C4BC"/>
+      <rect x="52" y="274" width="144" height="46" rx="23" fill="#972B26" fill-opacity="0.16"/>
+      <text x="124" y="304" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#972B26">← QUEUE</text>
+    </g>
+    <g transform="translate(106, 20) rotate(9 124 166)">
+      <rect x="0" y="0" width="248" height="332" rx="28" fill="#F8F8F4"/>
+      <rect x="22" y="24" width="204" height="202" rx="18" fill="#EAE6FF"/>
+      <circle cx="170" cy="76" r="22" fill="#5544C5" fill-opacity="0.34"/>
+      <path d="M22,196 L88,128 L138,178 L178,142 L226,196 L226,208 Q226,226 208,226 L40,226 Q22,226 22,208 Z" fill="#5544C5" fill-opacity="0.62"/>
+      <rect x="50" y="256" width="148" height="48" rx="24" fill="#CBF1DF"/>
+      <text x="124" y="287" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#12523B">KEEP →</text>
+    </g>
+  </g>
+
+  <text x="88" y="592" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#B6A9FF" letter-spacing="0.3">github.com/Jack026/SwipeSort</text>
+</svg>

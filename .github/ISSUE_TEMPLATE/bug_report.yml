@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a crash, visual glitch, or unexpected sorting behavior
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open SwipeSort and select filter...
+        2. Swipe left / right on...
+        3. Tap...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: e.g. Pixel 8, Galaxy S24
+    validations:
+      required: false
+  - type: dropdown
+    id: android_version
+    attributes:
+      label: Android version
+      options:
+        - Android 11 (API 30)
+        - Android 12 (API 31/32)
+        - Android 13 (API 33)
+        - Android 14 (API 34)
+        - Android 15 (API 35)
+        - Android 16 (API 36)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: permission_mode
+    attributes:
+      label: Media access mode
+      options:
+        - Full photo & video access
+        - Selected media only (Android 14+)
+        - Not sure
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Additional context or logs
+      description: Paste any relevant logcat output or notes (please avoid sharing private media).

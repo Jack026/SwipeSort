@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="SwipeSort — Offline Rust Android app for sorting photos and videos">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1C2E"/>
+      <stop offset="55%" stop-color="#29263F"/>
+      <stop offset="100%" stop-color="#3A3175"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="84%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#7B6BFF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#7B6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="12%" cy="88%" r="45%">
+      <stop offset="0%" stop-color="#5544C5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#5544C5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0E0D18" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#glow2)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="23.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <!-- Decorative subtle grid dots on right -->
+  <g fill="#E5DEFA" opacity="0.10">
+    <circle cx="880" cy="48" r="2"/><circle cx="920" cy="48" r="2"/><circle cx="960" cy="48" r="2"/><circle cx="1000" cy="48" r="2"/><circle cx="1040" cy="48" r="2"/><circle cx="1080" cy="48" r="2"/><circle cx="1120" cy="48" r="2"/>
+    <circle cx="880" cy="88" r="2"/><circle cx="920" cy="88" r="2"/><circle cx="960" cy="88" r="2"/><circle cx="1000" cy="88" r="2"/><circle cx="1040" cy="88" r="2"/><circle cx="1080" cy="88" r="2"/><circle cx="1120" cy="88" r="2"/>
+    <circle cx="880" cy="232" r="2"/><circle cx="920" cy="232" r="2"/><circle cx="960" cy="232" r="2"/><circle cx="1000" cy="232" r="2"/><circle cx="1040" cy="232" r="2"/><circle cx="1080" cy="232" r="2"/><circle cx="1120" cy="232" r="2"/>
+    <circle cx="880" cy="272" r="2"/><circle cx="920" cy="272" r="2"/><circle cx="960" cy="272" r="2"/><circle cx="1000" cy="272" r="2"/><circle cx="1040" cy="272" r="2"/><circle cx="1080" cy="272" r="2"/><circle cx="1120" cy="272" r="2"/>
+  </g>
+
+  <!-- Left: Official SwipeSort App Icon (exact vector from res/drawable/icon.xml, scaled 1.6x) -->
+  <g transform="translate(64, 62) scale(1.65)" filter="url(#cardShadow)">
+    <path fill="#5544C5" d="M18,0 H42 Q60,0 60,18 V42 Q60,60 42,60 H18 Q0,60 0,42 V18 Q0,0 18,0"/>
+    <path fill="#B6A9FF" d="M10,20 Q9,16 14,15 L30,11 Q34,10 35,14 L40,39 Q41,43 37,44 L21,48 Q17,49 16,45 Z"/>
+    <g transform="rotate(10 34 30)">
+      <path fill="#F9F7FF" d="M24,13 H44 Q48,13 48,17 V43 Q48,47 44,47 H24 Q20,47 20,43 V17 Q20,13 24,13"/>
+      <path stroke="#3D308F" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M27,30 L32,35 L41,25"/>
+    </g>
+  </g>
+
+  <!-- Center: Wordmark + Tagline + Pills -->
+  <g transform="translate(200, 108)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-2" fill="#FFFFFF">SwipeSort</text>
+    <text x="2" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#E5DEFA">Swipe right to keep. Swipe left to queue. Review before anything moves.</text>
+    <text x="2" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#B6A9FF">A pure-Rust, offline Android app for effortless photo &amp; video cleanup.</text>
+
+    <!-- Pills -->
+    <g transform="translate(0, 94)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">
+      <rect x="0" y="0" width="116" height="32" rx="16" fill="#5544C5" fill-opacity="0.55" stroke="#B6A9FF" stroke-opacity="0.45"/>
+      <text x="58" y="21" text-anchor="middle" fill="#FFFFFF">Pure Rust</text>
+
+      <rect x="128" y="0" width="142" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <text x="199" y="21" text-anchor="middle" fill="#F2EEFF">0 Java / Kotlin</text>
+
+      <rect x="282" y="0" width="136" height="32" rx="16" fill="#CBF1DF" fill-opacity="0.20" stroke="#CBF1DF" stroke-opacity="0.55"/>
+      <text x="350" y="21" text-anchor="middle" fill="#CBF1DF">100% Offline</text>
+
+      <rect x="430" y="0" width="138" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <text x="499" y="21" text-anchor="middle" fill="#F2EEFF">Android 11–16</text>
+    </g>
+  </g>
+
+  <!-- Right: Stylized swipe card stack illustration -->
+  <g transform="translate(928, 56)" filter="url(#cardShadow)">
+    <!-- Back card (queued red tint) -->
+    <g transform="rotate(-11 80 100)">
+      <rect x="0" y="6" width="136" height="178" rx="18" fill="#FFE1DB" opacity="0.90"/>
+      <rect x="14" y="22" width="108" height="98" rx="10" fill="#F2C2BA"/>
+      <rect x="24" y="136" width="88" height="26" rx="13" fill="#972B26" fill-opacity="0.15"/>
+      <text x="68" y="153" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#972B26">← QUEUE</text>
+    </g>
+    <!-- Front card (keep green tint) -->
+    <g transform="translate(52, 8) rotate(8 68 92)">
+      <rect x="0" y="0" width="136" height="178" rx="18" fill="#F8F8F4"/>
+      <rect x="12" y="14" width="112" height="106" rx="11" fill="#EAE6FF"/>
+      <!-- Minimal mountain + sun gallery glyph -->
+      <circle cx="94" cy="40" r="10" fill="#5544C5" fill-opacity="0.35"/>
+      <path d="M12,102 L48,66 L76,94 L98,74 L124,102 L124,109 Q124,120 113,120 L23,120 Q12,120 12,109 Z" fill="#5544C5" fill-opacity="0.55"/>
+      <!-- Keep pill -->
+      <rect x="24" y="134" width="88" height="28" rx="14" fill="#CBF1DF"/>
+      <text x="68" y="153" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#12523B">KEEP →</text>
+    </g>
+  </g>
+</svg>

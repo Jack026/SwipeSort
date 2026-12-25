@@ -1,71 +1,119 @@
-# SwipeSort
+<p align="center">
+  <img src="assets/banner.svg" alt="SwipeSort — Pure-Rust offline Android app for sorting photos and videos" width="100%" />
+</p>
 
-**Swipe right to keep. Swipe left to queue. Review before anything moves.**
+<p align="center">
+  <a href="https://github.com/Jack026/SwipeSort/actions/workflows/ci.yml"><img src="https://github.com/Jack026/SwipeSort/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Jack026/SwipeSort/releases"><img src="https://img.shields.io/github/v/release/Jack026/SwipeSort?include_prereleases&amp;label=Release&amp;color=5544C5" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Android-11%2B_(API_30%E2%80%9336)-3DDC84?logo=android&amp;logoColor=white" alt="Android 11+" />
+  <img src="https://img.shields.io/badge/Rust-1.88.0-DEA584?logo=rust&amp;logoColor=black" alt="Rust 1.88.0" />
+  <img src="https://img.shields.io/badge/Java_%2F_Kotlin-0_files-5544C5" alt="0 Java/Kotlin files" />
+  <img src="https://img.shields.io/badge/Network-No_internet_permission-2E7D32" alt="No internet permission" />
+</p>
 
-SwipeSort is a fast, offline Android app for triaging photos and videos one card at a time. Filter your gallery by media type, preview videos inline, and pick up right where you left off. Swiping only records your decision locally—nothing moves until you review your queue and confirm with Android.
-
-![Platform](https://img.shields.io/badge/Android-11%2B_(API_30%E2%80%9336)-3DDC84?logo=android&logoColor=white)
-![Language](https://img.shields.io/badge/Rust-1.88.0-DEA584?logo=rust&logoColor=black)
-![ABI](https://img.shields.io/badge/ABI-ARM64_%7C_x86__64-555555)
-![Privacy](https://img.shields.io/badge/Network-No_internet_permission-2E7D32)
+<p align="center">
+  <a href="#why-swipesort">Why SwipeSort</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#how-it-works">How It Works</a> ·
+  <a href="#privacy--safety">Privacy &amp; Safety</a> ·
+  <a href="#build-from-source">Build</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
 
 ---
 
 ## Why SwipeSort?
 
-Cleaning up years of cluttered photos and videos shouldn't feel like a chore—or put your memories at risk. SwipeSort turns gallery cleanup into a fast, effortless, and surprisingly satisfying habit:
+Cleaning up years of burst shots, screenshots, duplicates, and long videos shouldn't take an afternoon—or risk losing memories you meant to keep. **SwipeSort** turns gallery cleanup into a fast, calm, one-handed ritual:
 
-- **Clear hundreds of files in minutes** — One-handed card swiping makes deciding on bursts, duplicates, screenshots, and long videos effortless.
-- **Powerful & lightweight by design** — Written in **Rust** with zero Java or Kotlin bloat, delivering snappy gestures, bounded preview caching, and minimal footprint.
-- **Zero-regret safety net** — Swiping never deletes a file directly. Everything lands in a reviewable queue where you can inspect total space reclaimed, remove mistakes, undo decisions, and confirm with Android's native Trash before a single byte moves.
-- **100% private & offline** — No internet permission, no cloud uploads, no ads, no subscriptions, and no tracking. Your gallery never leaves your device.
+| | |
+| --- | --- |
+| **1,718 lines of Rust** | The entire app runtime lives in four readable Rust modules with **one** crate dependency (`jni = "0.21.1"`). |
+| **0 Java / Kotlin files** | A 144-line Rust tool (`tools/bridge.rs`) emits the raw JVM `MainActivity.class` bytecode (`0xCAFEBABE`) at build time and feeds it straight into `D8`. |
+| **Zero-regret safety net** | Swiping never deletes a file. Everything sits in a reviewable queue until you approve Android's native Trash confirmation dialog. |
+| **100% offline & private** | No `INTERNET` permission, no ads, no analytics, no subscriptions, no cloud uploads. Your gallery never leaves your phone. |
 
-### What Makes SwipeSort Stand Out on GitHub
-
-Most open-source gallery cleaners wrap web views or rely on heavy JVM frameworks, background cloud services, or aggressive file permissions. SwipeSort takes a different path:
-
-- **Pure Rust Android architecture** — All runtime logic lives in Rust, with a build-time generated minimal Activity bridge (`tools/bridge.rs`) compiled directly via `D8`. No hand-written Java or Kotlin anywhere in the repo.
-- **Modern Android privacy standards** — Built for API 30–36 with scoped `MediaStore` access and first-class support for Android 14+ selected-media permissions.
-- **Built for transparency & hacking** — Small, readable, zero-bloat codebase across four Rust modules (`model.rs`, `media.rs`, `ui.rs`, `lib.rs`) with strict formatting, Clippy lints, and reproducible build/verify scripts.
-- **Designed to grow without losing focus** — Future-ready foundation for smarter local filtering, richer review stats, and even faster batch cleanup while staying strictly offline and ad-free.
+<p align="center">
+  <img src="assets/workflow.svg" alt="SwipeSort three-step workflow: swipe one card at a time, review queue safely, confirm via Android Trash" width="100%" />
+</p>
 
 ---
 
-## Features
+## What Makes It Stand Out
 
-- **Card-by-card triage** — Swipe through local photos and videos without risking accidental deletion.
-- **Safety-first queue** — Queued items stay untouched until you review them and approve Android's Trash confirmation dialog (up to 100 items per batch).
-- **Undo & revisit** — Undo your last decision at any time, or revisit kept items after finishing a filter.
-- **Built-in video preview** — Play clips directly inside the app before deciding.
-- **Media filtering & resume** — Filter by media type and pick up where you left off; sorting history persists locally.
-- **Fully offline, zero Java/Kotlin** — Built in Rust with no network permission, no analytics, and no cloud access.
+- **Effortless, powerful cleanup** — Filter by All, Photos, or Videos; preview clips right inside the card; undo any decision instantly; and pick up where you left off.
+- **Unusually clean Rust-on-Android engineering** — No Gradle, no AndroidX bloat, no WebView wrapper, and no hand-written Java/Kotlin. Just `rustc`, `aapt2`, `d8`, `zipalign`, and `apksigner` orchestrated by a 47-line Python script.
+- **Machine-verified safety boundary** — On every CI run, [`verify.py`](verify.py) inspects the compiled APK and native `.so` binaries to enforce exact manifest permissions, 16 KB ELF page alignment, exported JNI callbacks, presence of `createTrashRequest`, and **absence** of `createDeleteRequest`.
+- **Modern Android privacy** — Scoped `MediaStore` access (API 30–36) with full support for Android 14+ selected-media permissions (`READ_MEDIA_VISUAL_USER_SELECTED`).
 
 ---
 
 ## Quick Start
 
-Install the APK on a supported device or [build it from source](#build-from-source). Launch SwipeSort and grant media access. On **Android 14+**, you can choose selected items and tap **Select** later to update access.
+Grab a build from [Releases](https://github.com/Jack026/SwipeSort/releases) (or [CI artifacts](https://github.com/Jack026/SwipeSort/actions/workflows/ci.yml)) or [build from source](#build-from-source). Launch SwipeSort and grant media access—on **Android 14+**, you can grant access to selected items only and tap **Access** later to adjust your selection.
 
-| Action | Behavior |
+| Action | Result |
 | --- | --- |
-| Swipe right or tap **Keep** | Leaves the file unchanged and advances to the next card |
-| Swipe left or tap **Queue** | Adds the file to the review queue |
-| Tap **Undo** | Reverses the last sorting decision |
-| Tap **Play** | Previews the current video in the app |
-| Tap **Review queue** | Shows queued items and total size; tap **Remove** to take a file out |
-| Tap **Move to Trash** | Prompts Android to move up to 100 items (cancelling keeps the queue intact) |
-| Open **Trash** → **Restore this item** | Prompts Android to restore an accessible trashed file |
+| Swipe right or tap **Keep** | Leave the file untouched and advance to the next card |
+| Swipe left or tap **Queue** | Add the file to your review queue (nothing moves yet) |
+| Tap **Undo** | Reverse the previous sorting decision |
+| Tap **Play** | Preview a video inline without leaving the app |
+| Tap **Review queue** | Inspect queued items and total size; tap **Remove** to keep any file |
+| Tap **Move to Trash** | Ask Android to move up to 100 items to Trash (cancelling keeps the queue intact) |
+| Open **Trash** → **Restore this item** | Ask Android to restore an accessible trashed item |
 
-*Short or mostly vertical drags cancel the swipe automatically. To re-sort kept files, finish the current filter and tap **Revisit kept items**.*
+*Short or mostly vertical drags cancel cleanly so you never trigger accidental swipes. To re-sort kept files after finishing a filter, tap **Revisit kept items**.*
 
 ---
 
-## Privacy & Storage
+## Privacy & Safety
 
-- **Scoped media access** — Uses Android's [MediaStore](https://developer.android.com/reference/android/provider/MediaStore) with read permissions for images and videos, and supports [selected media access](https://developer.android.com/about/versions/14/changes/partial-photo-video-access) on Android 14+.
-- **Minimal permissions** — No `INTERNET` permission and no all-files access (`MANAGE_EXTERNAL_STORAGE`).
-- **Private local history** — Sorting state is stored in private app storage with backups disabled (`allowBackup="false"`). Clearing app data resets history without affecting Android Trash.
-- **No permanent deletion** — SwipeSort has no permanent-delete or empty-bin action. Trashed files may continue to occupy storage until Android clears them.
+- **Minimal permissions** — Only `READ_EXTERNAL_STORAGE` (max SDK 32), `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`, and `READ_MEDIA_VISUAL_USER_SELECTED`.
+- **No network or all-files access** — Zero `INTERNET` permission and zero `MANAGE_EXTERNAL_STORAGE`.
+- **No permanent delete** — SwipeSort has no permanent-delete or empty-bin action. Files move only through Android's `MediaStore.createTrashRequest` confirmation sheet.
+- **Private local state** — Sorting history stays in app-private storage with `android:allowBackup="false"`. Clearing app data resets history without touching Android Trash.
+
+> See [SECURITY.md](SECURITY.md) for the full permission boundary and private vulnerability reporting instructions.
+
+---
+
+## How It Works
+
+Instead of shipping a heavy Gradle/Kotlin project, SwipeSort compiles Rust directly to `arm64-v8a` and `x86_64` native libraries and generates the minimal Android `Activity` bytecode class from Rust at build time:
+
+```mermaid
+flowchart LR
+  subgraph Rust["Pure Rust Core (1,718 LOC)"]
+    M["src/model.rs<br/>State, swipe &amp; undo"]
+    D["src/media.rs<br/>MediaStore &amp; intents"]
+    U["src/ui.rs<br/>Views, touch &amp; video"]
+    L["src/lib.rs<br/>Lifecycle &amp; cache"]
+  end
+
+  B["tools/bridge.rs<br/>144 LOC bytecode emitter"] -->|raw 0xCAFEBABE| C["MainActivity.class"]
+  C -->|D8 min-api 30| X["classes.dex"]
+  R["res/ &amp; AndroidManifest.xml"] -->|aapt2| P["unsigned.apk"]
+  Rust -->|NDK clang · LTO| S["libswipesort.so<br/>arm64-v8a &amp; x86_64"]
+
+  X --> Z["zipalign -P 16 + apksigner"]
+  P --> Z
+  S --> Z
+  Z --> A["build/SwipeSort.apk"]
+  A --> V["verify.py<br/>perms · 16KB ELF · no delete API"]
+```
+
+### Codebase Overview
+
+| Path | Lines | Responsibility |
+| --- | ---: | --- |
+| [`src/lib.rs`](src/lib.rs) | 528 | Activity lifecycle, worker queue, bounded preview cache, session persistence |
+| [`src/ui.rs`](src/ui.rs) | 515 | View updates, gesture handling, and inline video playback |
+| [`src/model.rs`](src/model.rs) | 349 | Swipe thresholds, decisions, filters, undo stack, queue logic, unit tests |
+| [`src/media.rs`](src/media.rs) | 326 | Permissions, `MediaStore` cursors, thumbnails, Android consent intents |
+| [`tools/bridge.rs`](tools/bridge.rs) | 144 | Zero-dependency JVM classfile generator (`MainActivity.class`) |
+| [`res/`](res) & [`AndroidManifest.xml`](AndroidManifest.xml) | — | Layouts, drawables, styles, and minimal permission declarations |
+| [`build.py`](build.py) / [`verify.py`](verify.py) | 87 | Cross-platform packager, signer, and automated security/alignment verifier |
 
 ---
 
@@ -77,16 +125,13 @@ Install the APK on a supported device or [build it from source](#build-from-sour
 | --- | --- |
 | **Python** | 3.10 or newer |
 | **JDK** | 17 or 21 (`java` and `keytool` on `PATH`) |
-| **Rust** | `1.88.0` via `rustup` with `rustfmt`, `clippy`, `aarch64-linux-android`, and `x86_64-linux-android` targets |
+| **Rust** | `1.88.0` via `rustup` with `rustfmt`, `clippy`, `aarch64-linux-android`, and `x86_64-linux-android` |
 | **Android SDK** | Platform `36`, Build-Tools `36.0.0`, Platform-Tools, and side-by-side NDK `28.2.13676358` |
 | **Windows host linker** | Visual Studio Build Tools with *Desktop development with C++* (for native Windows Rust installs) |
 
-> [!TIP]
-> In Android Studio's **SDK Manager**, enable **Show Package Details** to install the exact SDK Platform, Build-Tools, and NDK versions listed above.
+> In Android Studio's **SDK Manager**, enable **Show Package Details** to select exact SDK Platform, Build-Tools, and NDK versions.
 
 ### Windows (PowerShell)
-
-Run the following from the repository root (adjust `$env:ANDROID_HOME` if your SDK is installed elsewhere):
 
 ```powershell
 $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
@@ -105,8 +150,6 @@ py -3 verify.py
 
 ### Linux & macOS
 
-Install the same SDK components, Rust toolchain, and targets, export `ANDROID_HOME` to your SDK root, and run the same commands using `python3` instead of `py -3`:
-
 ```bash
 export ANDROID_HOME="$HOME/Android/Sdk" # adjust if needed
 
@@ -122,46 +165,50 @@ python3 build.py
 python3 verify.py
 ```
 
-### Build Output & Signing
+### Output & Signing Notes
 
-- **Output APK:** `build/SwipeSort.apk`
-- **Package ID:** `app.swipesort.local`
-- **Custom paths:** `build.py` also honors absolute `BUILD_TOOLS`, `ANDROID_JAR`, and `ANDROID_NDK_HOME` environment variables.
-- **Test keystore:** The packager creates a local test signing key in `~/.android` using the standard test password. It is for local testing only—do not commit it, and use your own release-signing pipeline for distribution.
-- **Updating installs:** If an older APK was signed with a different key, Android will reject an in-place update. Uninstalling the previous copy clears its private sorting history, so review any pending choices first.
-
----
-
-## Architecture
-
-All runtime logic is authored in **Rust**. Android XML defines layouts and styles, and there are **no hand-written Java or Kotlin files** in the project. At build time, `tools/bridge.rs` emits a minimal JVM `Activity` bridge that loads the native library and forwards lifecycle and UI events to Rust; Android's `D8` compiles it into DEX. Python is used solely for build and verification scripts (`build.py` and `verify.py`).
-
-| Path | Responsibility |
-| --- | --- |
-| [`src/model.rs`](src/model.rs) | Swipe thresholds, decisions, filters, undo stack, queue logic, identity checks, and unit tests |
-| [`src/media.rs`](src/media.rs) | Permissions, `MediaStore` cursors, thumbnails, and Android consent requests |
-| [`src/ui.rs`](src/ui.rs) | View updates, gesture handling, and in-app video playback |
-| [`src/lib.rs`](src/lib.rs) | App lifecycle, worker queue, bounded preview cache, and session handling |
-| [`tools/bridge.rs`](tools/bridge.rs) | Generates the Android framework callback class at build time |
-| [`res/`](res) & [`AndroidManifest.xml`](AndroidManifest.xml) | Layouts, drawables, styles, and permission declarations |
-| [`build.py`](build.py) / [`verify.py`](verify.py) | Packaging, signing, and APK verification scripts |
+- **Output APK:** `build/SwipeSort.apk` (package ID: `app.swipesort.local`)
+- **Custom SDK paths:** `build.py` accepts absolute `BUILD_TOOLS`, `ANDROID_JAR`, and `ANDROID_NDK_HOME` overrides.
+- **Local test key:** Creates `~/.android/swipesort-test.jks` using the standard local test password—keep it out of version control and use your own private release keystore for distribution.
+- **Reinstalls:** Installing an APK signed with a different key requires uninstalling the previous copy first, which clears its private sorting history.
 
 ---
 
-## Test Status
+## Test Status & Device Checklist
 
-- **Verified**
-  - Signed APK passes signature and alignment checks.
-  - All 10 Rust unit tests pass.
-  - Android 11 and Android 15 framework simulations (with mock media) verified swipes, undo, cancellation, trash, and restore.
-  - Android 15 simulation additionally verified selected-media access.
+- **Passing**
+  - All 10 Rust unit tests pass (`cargo test --locked`).
+  - APK signature, 16 KB ELF alignment, JNI exports, and strict permission/no-delete assertions pass via `verify.py`.
+  - Android 11 and Android 15 framework simulations with mock media covered swipes, undo, cancellation, trash, restore, and selected-media access.
 - **Pending real-device verification**
-  - Real-device video playback and end-to-end file recovery remain unverified (the full Android emulator did not finish booting during testing).
+  - End-to-end playback and file recovery on physical hardware (if you test on a device, please open an issue or PR with your results!).
 
-### Device Verification Checklist
+<details>
+<summary><strong>Expand manual device verification checklist</strong></summary>
 
-- [ ] On a fresh emulator or device, add two disposable photos and a short video. Launch SwipeSort, deny media access, verify the recovery path, then grant access and test each filter.
-- [ ] Short-drag a photo and confirm its position snaps back. Swipe left to queue it, swipe right to keep the second photo, then tap **Undo** and verify the second photo returns. Reopen the app and confirm no files have moved yet.
-- [ ] Play and pause the video; confirm leaving playback stops it. Open **Review queue**, remove one item, verify the count updates, and cancel Android's confirmation dialog to confirm the queue is unchanged.
-- [ ] Approve moving only the disposable photo to Trash. Verify the kept photo stays visible in the gallery. Restore the trashed copy before it expires and compare it with the original. Repeat with a video.
-- [ ] On Android 14+, repeat using selected-media access and modify the selection while SwipeSort is in the background.
+- [ ] Add two disposable photos and a short video on a fresh emulator or device. Launch SwipeSort, deny media access, verify recovery, then grant access and check each filter.
+- [ ] Short-drag a photo and confirm it snaps back. Swipe left to queue it, swipe right to keep the second photo, tap **Undo**, and confirm the second photo returns. Reopen the app and confirm no files moved yet.
+- [ ] Play and pause the video; verify leaving playback stops it. Review the queue, remove one item, verify the count, and cancel Android's confirmation sheet to confirm the queue is unchanged.
+- [ ] Approve moving only the disposable photo to Trash. Confirm the kept photo remains visible in the gallery. Restore the trashed copy before it expires and compare it with the original. Repeat with a video.
+- [ ] On Android 14+, repeat using selected-media access and change the selection while SwipeSort is in the background.
+
+</details>
+
+---
+
+## Roadmap
+
+- [x] Pure-Rust Android runtime with build-time generated `MainActivity.class`
+- [x] Automated CI, release workflow, and APK safety verification (`verify.py`)
+- [ ] Physical device verification matrix (Android 11–16)
+- [ ] Optional date / size / folder sorting modes (100% offline)
+- [ ] Local session stats (items triaged & total space queued)
+- [ ] F-Droid / IzzyOnDroid reproducible build submission
+
+---
+
+## Contributing & License
+
+Contributions are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and local checks.
+
+Licensed under the [MIT License](LICENSE) © 2026 Sourav Jyoti Sahariah.

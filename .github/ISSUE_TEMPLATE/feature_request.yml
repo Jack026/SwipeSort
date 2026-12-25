@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement while keeping SwipeSort fast, safe, and offline
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What gallery-cleanup workflow feels slow or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it behave while preserving SwipeSort's zero-network and safe-Trash guarantees?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional notes on other approaches or trade-offs.

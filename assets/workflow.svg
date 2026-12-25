@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-label="SwipeSort three-step workflow: Swipe, Review Queue, and Confirm via Android Trash">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#242337" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Outer soft canvas -->
+  <rect width="1200" height="410" rx="20" fill="#F8F8F4" stroke="#E4E1EE" stroke-width="1.5"/>
+
+  <!-- Panel Title -->
+  <text x="600" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.4" fill="#5544C5">HOW SWIPESORT WORKS — UI CONCEPT &amp; SAFETY FLOW</text>
+
+  <!-- Step 1: Swipe Card -->
+  <g transform="translate(52, 62)">
+    <rect width="320" height="316" rx="22" fill="#FFFFFF" stroke="#E6E3F0" filter="url(#sh)"/>
+    <!-- Step header -->
+    <circle cx="30" cy="30" r="14" fill="#EAE6FF"/>
+    <text x="30" y="35" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#5544C5">1</text>
+    <text x="54" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#242337">Swipe one card at a time</text>
+
+    <!-- Mock filter tabs -->
+    <g transform="translate(22, 56)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">
+      <rect x="0" y="0" width="86" height="26" rx="9" fill="#5544C5"/>
+      <text x="43" y="17" text-anchor="middle" fill="#FFFFFF">All</text>
+      <rect x="95" y="0" width="86" height="26" rx="9" fill="#F2F0F8"/>
+      <text x="138" y="17" text-anchor="middle" fill="#554E73">Photos</text>
+      <rect x="190" y="0" width="86" height="26" rx="9" fill="#F2F0F8"/>
+      <text x="233" y="17" text-anchor="middle" fill="#554E73">Videos</text>
+    </g>
+
+    <!-- Dark media card surface (#29263F from res/drawable/ink.xml) -->
+    <g transform="translate(22, 96)">
+      <rect width="276" height="148" rx="16" fill="#29263F"/>
+      <!-- Keep badge -->
+      <rect x="98" y="12" width="80" height="24" rx="12" fill="#CBF1DF"/>
+      <text x="138" y="28" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#12523B">KEEP →</text>
+      <!-- Sample landscape graphic -->
+      <circle cx="212" cy="64" r="14" fill="#B6A9FF" fill-opacity="0.55"/>
+      <path d="M24,126 L92,70 L138,108 L184,82 L252,126 Z" fill="#5544C5" fill-opacity="0.80"/>
+      <rect x="12" y="114" width="124" height="22" rx="7" fill="#151422" fill-opacity="0.72"/>
+      <text x="22" y="129" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#FFFFFF">IMG_2048.JPG · 3.4 MB</text>
+    </g>
+
+    <!-- Footer actions (#FFE1DB, #CBF1DF from res/drawable/) -->
+    <g transform="translate(22, 256)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">
+      <rect x="0" y="0" width="102" height="38" rx="12" fill="#FFE1DB"/>
+      <text x="51" y="24" text-anchor="middle" fill="#972B26">← Queue</text>
+      <rect x="110" y="0" width="56" height="38" rx="12" fill="#F2F0F8"/>
+      <text x="138" y="24" text-anchor="middle" fill="#242337" font-size="11.5">Undo</text>
+      <rect x="174" y="0" width="102" height="38" rx="12" fill="#CBF1DF"/>
+      <text x="225" y="24" text-anchor="middle" fill="#12523B">Keep →</text>
+    </g>
+  </g>
+
+  <!-- Arrow 1 → 2 -->
+  <g transform="translate(390, 212)" stroke="#5544C5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="0" y1="0" x2="28" y2="0"/>
+    <polyline points="20,-7 28,0 20,7"/>
+  </g>
+
+  <!-- Step 2: Review Queue -->
+  <g transform="translate(440, 62)">
+    <rect width="320" height="316" rx="22" fill="#FFFFFF" stroke="#E6E3F0" filter="url(#sh)"/>
+    <circle cx="30" cy="30" r="14" fill="#EAE6FF"/>
+    <text x="30" y="35" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#5544C5">2</text>
+    <text x="54" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#242337">Review your queue safely</text>
+
+    <!-- Summary pill -->
+    <rect x="22" y="56" width="276" height="40" rx="12" fill="#EAE6FF"/>
+    <text x="36" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#3D308F">Queued: 3 items · 48.2 MB</text>
+
+    <!-- Mock queue rows -->
+    <g transform="translate(22, 108)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+      <rect width="276" height="42" rx="11" fill="#F8F8F4" stroke="#EAE7F2"/>
+      <rect x="8" y="8" width="26" height="26" rx="6" fill="#29263F"/>
+      <text x="44" y="25" font-size="12" font-weight="600" fill="#242337">BURST_004.JPG</text>
+      <text x="44" y="37" font-size="10" fill="#67637A">2.9 MB</text>
+      <rect x="206" y="10" width="60" height="22" rx="7" fill="#FFE1DB"/>
+      <text x="236" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#972B26">Remove</text>
+
+      <g transform="translate(0, 50)">
+        <rect width="276" height="42" rx="11" fill="#F8F8F4" stroke="#EAE7F2"/>
+        <rect x="8" y="8" width="26" height="26" rx="6" fill="#3D308F"/>
+        <polygon points="18,15 18,27 27,21" fill="#FFFFFF"/>
+        <text x="44" y="25" font-size="12" font-weight="600" fill="#242337">CLIP_091.MP4</text>
+        <text x="44" y="37" font-size="10" fill="#67637A">41.8 MB</text>
+        <rect x="206" y="10" width="60" height="22" rx="7" fill="#FFE1DB"/>
+        <text x="236" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#972B26">Remove</text>
+      </g>
+
+      <g transform="translate(0, 100)">
+        <rect width="276" height="42" rx="11" fill="#F8F8F4" stroke="#EAE7F2"/>
+        <rect x="8" y="8" width="26" height="26" rx="6" fill="#29263F"/>
+        <text x="44" y="25" font-size="12" font-weight="600" fill="#242337">SCRN_112.PNG</text>
+        <text x="44" y="37" font-size="10" fill="#67637A">3.5 MB</text>
+        <rect x="206" y="10" width="60" height="22" rx="7" fill="#FFE1DB"/>
+        <text x="236" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#972B26">Remove</text>
+      </g>
+    </g>
+
+    <!-- Primary button (#5544C5) -->
+    <rect x="22" y="258" width="276" height="38" rx="13" fill="#5544C5"/>
+    <text x="160" y="282" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Move to Trash (up to 100)</text>
+  </g>
+
+  <!-- Arrow 2 → 3 -->
+  <g transform="translate(778, 212)" stroke="#5544C5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="0" y1="0" x2="28" y2="0"/>
+    <polyline points="20,-7 28,0 20,7"/>
+  </g>
+
+  <!-- Step 3: Android Trash Confirmation -->
+  <g transform="translate(828, 62)">
+    <rect width="320" height="316" rx="22" fill="#FFFFFF" stroke="#E6E3F0" filter="url(#sh)"/>
+    <circle cx="30" cy="30" r="14" fill="#EAE6FF"/>
+    <text x="30" y="35" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#5544C5">3</text>
+    <text x="54" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#242337">Android asks before moving</text>
+
+    <!-- Android system dialog card -->
+    <g transform="translate(26, 68)">
+      <rect width="268" height="176" rx="20" fill="#F4F2FA" stroke="#DCD8EA"/>
+      <!-- Trash icon badge -->
+      <circle cx="134" cy="40" r="20" fill="#EAE6FF"/>
+      <path d="M126,35 H142 M131,31 H137 M128,35 L129,49 H139 L140,35" fill="none" stroke="#5544C5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="134" y="78" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#242337">Allow SwipeSort to move</text>
+      <text x="134" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#242337">3 items to Trash?</text>
+      <text x="134" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#67637A">Uses MediaStore.createTrashRequest</text>
+      <rect x="22" y="130" width="106" height="32" rx="16" fill="#FFFFFF" stroke="#D3CEE3"/>
+      <text x="75" y="151" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#242337">Cancel</text>
+      <rect x="140" y="130" width="106" height="32" rx="16" fill="#5544C5"/>
+      <text x="193" y="151" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Allow</text>
+    </g>
+
+    <!-- Safety guarantee footer -->
+    <rect x="26" y="258" width="268" height="38" rx="12" fill="#CBF1DF"/>
+    <text x="160" y="282" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#12523B">✓ Reversible · No permanent delete</text>
+  </g>
+</svg>
