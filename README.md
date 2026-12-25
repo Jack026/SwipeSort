@@ -9,8 +9,25 @@ SwipeSort is a fast, offline Android app for triaging photos and videos one card
 ![ABI](https://img.shields.io/badge/ABI-ARM64_%7C_x86__64-555555)
 ![Privacy](https://img.shields.io/badge/Network-No_internet_permission-2E7D32)
 
-> [!IMPORTANT]
-> **Test build notice:** Try SwipeSort with disposable copies first. Android can permanently remove expired items from Trash, and cloud gallery apps may maintain their own separate bins.
+---
+
+## Why SwipeSort?
+
+Cleaning up years of cluttered photos and videos shouldn't feel like a chore—or put your memories at risk. SwipeSort turns gallery cleanup into a fast, effortless, and surprisingly satisfying habit:
+
+- **Clear hundreds of files in minutes** — One-handed card swiping makes deciding on bursts, duplicates, screenshots, and long videos effortless.
+- **Powerful & lightweight by design** — Written in **Rust** with zero Java or Kotlin bloat, delivering snappy gestures, bounded preview caching, and minimal footprint.
+- **Zero-regret safety net** — Swiping never deletes a file directly. Everything lands in a reviewable queue where you can inspect total space reclaimed, remove mistakes, undo decisions, and confirm with Android's native Trash before a single byte moves.
+- **100% private & offline** — No internet permission, no cloud uploads, no ads, no subscriptions, and no tracking. Your gallery never leaves your device.
+
+### What Makes SwipeSort Stand Out on GitHub
+
+Most open-source gallery cleaners wrap web views or rely on heavy JVM frameworks, background cloud services, or aggressive file permissions. SwipeSort takes a different path:
+
+- **Pure Rust Android architecture** — All runtime logic lives in Rust, with a build-time generated minimal Activity bridge (`tools/bridge.rs`) compiled directly via `D8`. No hand-written Java or Kotlin anywhere in the repo.
+- **Modern Android privacy standards** — Built for API 30–36 with scoped `MediaStore` access and first-class support for Android 14+ selected-media permissions.
+- **Built for transparency & hacking** — Small, readable, zero-bloat codebase across four Rust modules (`model.rs`, `media.rs`, `ui.rs`, `lib.rs`) with strict formatting, Clippy lints, and reproducible build/verify scripts.
+- **Designed to grow without losing focus** — Future-ready foundation for smarter local filtering, richer review stats, and even faster batch cleanup while staying strictly offline and ad-free.
 
 ---
 
