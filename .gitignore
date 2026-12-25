@@ -1,0 +1,7 @@
+/build/
+/target/
+*.jks
+*.keystore
+*.idsig
+local.properties
+.DS_Store

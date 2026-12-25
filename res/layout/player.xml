@@ -1,0 +1,4 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/player" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#101018" android:visibility="gone" android:clickable="true">
+  <VideoView android:id="@+id/video" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center"/>
+  <TextView android:id="@+id/close" style="@style/Tap" android:text="Done" android:textColor="#FFFFFF" android:layout_margin="12dp" android:background="@drawable/dim" android:layout_gravity="top|end"/>
+</FrameLayout>

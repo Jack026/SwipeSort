@@ -1,0 +1,17 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@drawable/surface">
+    <FrameLayout android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/ink">
+      <TextView android:id="@+id/loading" style="@style/Label" android:textColor="#E5DEFA" android:layout_gravity="center" android:padding="20dp"/>
+      <ImageView android:id="@+id/picture" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter"/>
+      <TextView android:id="@+id/info" style="@style/Label" android:textColor="#FFFFFF" android:textSize="12sp" android:background="@drawable/dim" android:layout_gravity="bottom|start" android:layout_margin="12dp" android:paddingHorizontal="12dp" android:paddingVertical="8dp"/>
+      <TextView android:id="@+id/play" style="@style/Tap" android:layout_gravity="center" android:paddingHorizontal="20dp" android:text="▶   Play" android:background="@drawable/white"/>
+      <TextView android:id="@+id/badge" style="@style/Label" android:layout_gravity="top|center_horizontal" android:layout_margin="16dp" android:paddingHorizontal="20dp" android:paddingVertical="10dp" android:textSize="18sp" android:textStyle="bold" android:visibility="gone"/>
+    </FrameLayout>
+    <ScrollView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+      <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp">
+        <ImageView android:layout_width="54dp" android:layout_height="54dp" android:src="@drawable/icon" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/hero" style="@style/Label" android:textSize="23sp" android:layout_marginTop="14dp" android:letterSpacing="-0.02" android:textStyle="bold"/>
+        <TextView android:id="@+id/description" style="@style/Label" android:layout_marginTop="9dp" android:fontFamily="sans" android:textColor="#554E73" android:lineSpacingExtra="3dp"/>
+        <TextView android:id="@+id/start" style="@style/Tap" android:layout_marginTop="16dp" android:background="@drawable/purple" android:paddingHorizontal="20dp" android:textColor="#FFFFFF"/>
+      </LinearLayout>
+    </ScrollView>
+  </FrameLayout>
