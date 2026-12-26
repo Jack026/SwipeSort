@@ -62,14 +62,19 @@ xcodegen generate --spec project.yml
 
 if [[ "$MODE" == "simulator" || "$MODE" == "all" ]]; then
   echo "==> Building SwipeSort (iOS Simulator, unsigned)"
-  xcodebuild \
-    -project SwipeSort.xcodeproj \
-    -scheme SwipeSort \
-    -configuration Debug \
-    -sdk iphonesimulator \
-    -derivedDataPath "$OUT/DerivedData" \
-    CODE_SIGNING_ALLOWED=NO \
-    build
+  XCODE_ARGS=(
+    -project SwipeSort.xcodeproj
+    -scheme SwipeSort
+    -configuration Debug
+    -sdk iphonesimulator
+    -destination "generic/platform=iOS Simulator"
+    -derivedDataPath "$OUT/DerivedData"
+    CODE_SIGNING_ALLOWED=NO
+  )
+  if [[ "$MODE" == "simulator" ]]; then
+    XCODE_ARGS+=("ARCHS=$ARCH" "ONLY_ACTIVE_ARCH=YES")
+  fi
+  xcodebuild "${XCODE_ARGS[@]}" build
 fi
 
 echo "==> Done! Open ios/SwipeSort.xcodeproj in Xcode to run on a Simulator or sign for a device."

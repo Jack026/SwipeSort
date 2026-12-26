@@ -9,7 +9,7 @@ name = "swipesort_ios"
 crate-type = ["staticlib", "rlib"]
 
 [profile.release]
-strip = true
+strip = "debuginfo"
 codegen-units = 1
 opt-level = "s"
 lto = "thin"

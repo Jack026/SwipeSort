@@ -22,8 +22,7 @@ targets:
       - path: SwipeSort
         excludes:
           - "**/*.md"
-    info:
-      path: SwipeSort/Resources/Info.plist
+          - "Resources/Info.plist"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.swipesort.ios

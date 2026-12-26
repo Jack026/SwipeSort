@@ -282,11 +282,11 @@ final class SwipeSortViewModel: ObservableObject {
         guard let next = snapshot.next, thumbnailCache[next.key] == nil else { return }
         let key = next.key
         let localId = next.localIdentifier
+        let media = self.media
         Task.detached(priority: .background) { [weak self] in
-            guard let self else { return }
-            if let image = await self.media.loadThumbnail(for: localId, targetSize: CGSize(width: 900, height: 1200)) {
-                await MainActor.run {
-                    self.cacheImage(image, for: key)
+            if let image = await media.loadThumbnail(for: localId, targetSize: CGSize(width: 900, height: 1200)) {
+                await MainActor.run { [weak self] in
+                    self?.cacheImage(image, for: key)
                 }
             }
         }
